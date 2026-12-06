@@ -1,0 +1,4 @@
+abstract class Goblin : Monster
+{
+    
+}
