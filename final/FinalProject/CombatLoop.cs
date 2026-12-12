@@ -1,11 +1,10 @@
 class Combat
 {
-    
-    public void DisplayCombatInfo()
+    public void CombatLoop()
     {
         
-        // Display combat information for the given combatant
-        // This could include health, status effects, etc.
+        
+
     }
 
 }
