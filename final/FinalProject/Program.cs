@@ -8,10 +8,13 @@ class Program
     static void Main(string[] args)
     {
         bool isGameRunning = true;
+        bool isGameLoaded = false;
 
         Menu myMenu = new Menu();
         Combat myCombat = new Combat();
-        FileManagement myFile = new FileManagement();
+        Combatant newHero = null;
+        List<Combatant> heroParty = new List<Combatant>();
+        FileManagement myFile = new FileManagement(heroParty);
 
         Console.WriteLine("Welcome to the Tower Battle Game!");
         Console.WriteLine("Try to reach the highest level possible!");
@@ -21,18 +24,36 @@ class Program
         {
             switch (choice)
             {
-                case 1 :
-                    bool isFileThere = myFile.ValidGameFileChecker();
-                    if (isFileThere)
+                case 1 : //Continue game
+                    if (isGameLoaded)
                     {
                         myCombat.CombatLoop();
                     }
                     else
                     {
-                        return;
+                        Console.Write("No save file has been loaded. Please load a save file or start a new game.");
                     }
                     break;
-                case 2 :
+                case 2 : //New Game
+                    int heroChoice = myMenu.CharacterMenu();
+
+                    if(heroChoice == 1)
+                        newHero = new Warrior();
+                    else if(heroChoice == 2)
+                        Console.WriteLine("Mage Class not implemented yet!");
+                    else if (heroChoice == 3)
+                        break;
+                    
+                    if (newHero != null)
+                    {
+                        newHero.SetHeroName();
+                        heroParty.Clear();
+                        heroParty.Add(newHero);
+                        isGameLoaded = true;
+
+                        Console.WriteLine($"{newHero.GetStatusString()}");
+                    }
+                    
                     myCombat.CombatLoop();
                     break;
                 case 3 :

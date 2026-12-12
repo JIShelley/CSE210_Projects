@@ -32,6 +32,10 @@ abstract class Combatant
         return _combatantType;
     }
 
+    public int SetCurrentHealth(int loadedHealth)
+    {
+        return _currentHealth = loadedHealth;
+    }
     public int GetCurrentHealth()
     {
         return _currentHealth;
@@ -74,6 +78,11 @@ abstract class Combatant
             _currentHealth = 0;
         Console.WriteLine($" {GetCombatant()} takes {damage} damage!");
         
+    }
+
+    public virtual string GetFileString() //For saving to file
+    {
+        return $"{_combatantType};{_name};{_currentHealth};{_maxHealth}";
     }
 
     public abstract void Attack(Combatant target);

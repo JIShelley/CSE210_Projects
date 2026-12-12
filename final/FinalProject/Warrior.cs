@@ -2,6 +2,10 @@
 class Warrior : Combatant
 {
     private int _baseArmorRating = 5;
+    
+    public Warrior() : base("Warrior", "Unnamed", 100, true)
+    {
+    }
     public Warrior(string _name) : base("Warrior", _name, 100, true)
     {
     }
