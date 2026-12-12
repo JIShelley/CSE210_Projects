@@ -5,6 +5,7 @@ abstract class Combatant
     private int _maxHealth;
     private int _currentHealth;
     private bool _isHero;
+    private bool _isDefending = false;
 
     public Combatant(string combatantType, string name, int maxHealth, bool isHero)
     {
@@ -46,22 +47,37 @@ abstract class Combatant
         _name = Console.ReadLine();
     }
     
+    public void SetDefending(bool isDefending)
+    {
+        _isDefending = isDefending;
+        if (isDefending)
+        {
+            Console.WriteLine($"{GetCombatant} takes a defensive stance!");
+        }
+    }
     public virtual string GetStatusString()
     {
             return $"{GetCombatant()} HP: {_currentHealth}/{_maxHealth}";
     }
 
-        public virtual void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage)
     {
+        if (_isDefending)
+        {
+            Console.WriteLine($"{GetCombatant} blocks the attack");
+            _isDefending = false;
+            return;
+        }
+        
         _currentHealth -= damage;
         if (_currentHealth < 0)
             _currentHealth = 0;
+        Console.WriteLine($" {GetCombatant()} takes {damage} damage!");
+        
 
-            Console.WriteLine($" {GetCombatant()} takes {damage} damage!");
   
     }
 
     public abstract void Attack(Combatant target);
-    public abstract void Defend(Combatant target, int damage);
 
 }

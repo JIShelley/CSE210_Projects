@@ -22,11 +22,4 @@ class Warrior : Combatant
         _target.TakeDamage(15);
     }
 
-    public override void Defend(Combatant _target, int _damageTaken)
-    {
-        Console.WriteLine($"{GetCombatant} successfully defends against {GetCombatant}'s attack!");
-        _damageTaken = 0;
-        _target.TakeDamage(_damageTaken);
-    }
-
 }

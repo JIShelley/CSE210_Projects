@@ -18,11 +18,4 @@ class Goblin : Combatant
         target.TakeDamage(10);
     }
 
-    public override void Defend(Combatant target, int _damageTaken)
-    {
-        Console.WriteLine($"{GetCombatant} successfully defends against {GetCombatant}'s attack!");
-        _damageTaken = 0;
-        target.TakeDamage(_damageTaken);
-    }
-
 }
