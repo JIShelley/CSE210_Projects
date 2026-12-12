@@ -1,9 +1,8 @@
-using System.Diagnostics.Contracts;
 
-abstract class Warrior : Hero
+class Warrior : Combatant
 {
     private int _baseArmorRating = 5;
-    public Warrior(string _name) : base(_name, 200)
+    public Warrior(string _name) : base("Warrior", _name, 100, true)
     {
     }
 
@@ -13,13 +12,21 @@ abstract class Warrior : Hero
         if (_trueDamage < 0)
             _trueDamage = 0;
 
-        Console.WriteLine($"{GetHeroName}'s armor blocked {_damageTaken - _trueDamage}");
+        Console.WriteLine($"{GetCombatant}'s armor blocked {_damageTaken - _trueDamage}!");
         base.TakeDamage(_trueDamage);
     }
 
-    public override void Attack()
+    public override void Attack(Combatant _target)
     {
-        
+        Console.WriteLine($"{GetCombatant()} swings heavy sword at {_target.GetCombatant()}!");
+        _target.TakeDamage(15);
+    }
+
+    public override void Defend(Combatant _target, int _damageTaken)
+    {
+        Console.WriteLine($"{GetCombatant} successfully defends against {GetCombatant}'s attack!");
+        _damageTaken = 0;
+        _target.TakeDamage(_damageTaken);
     }
 
 }
