@@ -8,12 +8,25 @@ class Warrior : Combatant
 
     public override void TakeDamage(int _damageTaken)
     {
+        if (_isDefending)
+        {
+            Console.WriteLine($"{GetCombatant} successfully blocks the attack!");
+            _isDefending = false;
+            return;
+        }
+        
         int _trueDamage = _damageTaken - _baseArmorRating;
         if (_trueDamage < 0)
             _trueDamage = 0;
 
         Console.WriteLine($"{GetCombatant}'s armor blocked {_damageTaken - _trueDamage}!");
-        base.TakeDamage(_trueDamage);
+        
+        _currentHealth -= _trueDamage;
+        if (_currentHealth < 0)
+        {
+            _currentHealth = 0;
+        }
+        Console.WriteLine($"{GetCombatant} takes {_trueDamage} damage!");
     }
 
     public override void Attack(Combatant _target)

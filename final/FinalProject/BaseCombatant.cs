@@ -3,9 +3,9 @@ abstract class Combatant
     private string _combatantType;
     private string _name;
     private int _maxHealth;
-    private int _currentHealth;
+    protected int _currentHealth;
     private bool _isHero;
-    private bool _isDefending = false;
+    protected bool _isDefending = false;
 
     public Combatant(string combatantType, string name, int maxHealth, bool isHero)
     {
@@ -74,8 +74,6 @@ abstract class Combatant
             _currentHealth = 0;
         Console.WriteLine($" {GetCombatant()} takes {damage} damage!");
         
-
-  
     }
 
     public abstract void Attack(Combatant target);
