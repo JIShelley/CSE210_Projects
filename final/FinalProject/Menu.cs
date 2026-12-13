@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Transactions;
 using System.Xml.Linq;
 
 class Menu
@@ -74,14 +75,20 @@ class Menu
         return _choice;
     }
 
-    public int GameOverMenu()
+    public bool GameOverMenu()
     {
         Console.WriteLine("You Died");
         Console.WriteLine("1. Return to last Save");
-        Console.WriteLine("2 Quit to Main Menu");
+        Console.WriteLine("2. Quit to Main Menu");
         _choice = int.Parse(Console.ReadLine());
-
-        return _choice;
+        if (_choice == 1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     public int CheckpointMenu()
