@@ -14,7 +14,7 @@ class Warrior : Combatant
     {
         if (_isDefending)
         {
-            Console.WriteLine($"{GetCombatant()} successfully blocks the attack!");
+            Console.WriteLine($"\n{GetCombatant()} successfully blocks the attack!");
             _isDefending = false;
             return;
         }
@@ -23,7 +23,9 @@ class Warrior : Combatant
         if (_trueDamage < 0)
             _trueDamage = 0;
 
-        Console.WriteLine($"{GetCombatant()}'s armor blocked {_damageTaken - _trueDamage}!");
+        Console.Clear();
+        Console.WriteLine($"{GetCombatant()}'s armor blocked {_damageTaken - _trueDamage} damage!\n");
+        Thread.Sleep(2000);
         
         _currentHealth -= _trueDamage;
         if (_currentHealth < 0)
@@ -37,7 +39,7 @@ class Warrior : Combatant
     {
         Console.Clear();
         Console.WriteLine($"{GetCombatant()} swings Heavy Sword at {_target.GetCombatant()}!");
-        Thread.Sleep(500);
+        Thread.Sleep(2000);
         _target.TakeDamage(15);
     }
 

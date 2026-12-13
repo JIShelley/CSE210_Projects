@@ -204,33 +204,71 @@ class Combat
     {
         bool continuePlaying = true;
         bool isValidChoice = false;
-        
-        int choice = _menu.CheckpointMenu();
 
         while (!isValidChoice)
         {
-            switch (choice)
+            int checkpointChoice = _menu.CheckpointMenu();
+            switch (checkpointChoice)
             {
                 case 1:
-                    _heroes[0].SetCurrentHealth(_heroes[0].GetCurrentHealth() + 50);
-                    Console.WriteLine($"\n{_heroes[0].GetCombatant()} rests and recovers health!");
-                    Console.WriteLine(_heroes[0].GetStatusString());
-                    break;
-                case 2:
-                    Console.WriteLine("Shop coming soon!");
-                    break;
-                case 3:
-                    Console.WriteLine("Inventory coming soon!");
-                    break;
-                case 4:
                     isValidChoice = true;
                     continuePlaying = true;
                     break;
-                case 5:
-                    _fileManager.SaveGameFile();
+                case 2:
+                    bool exitTown = false;
+                    while (!exitTown)
+                    {
+                        int townChoice = _menu.RestMenu();
+                        
+                        switch (townChoice)
+                        {
+                            case 1:
+                                _heroes[0].Heal(50);
+                                Console.WriteLine($"\n{_heroes[0].GetCombatant()} rests and recovers health!");
+                                Console.WriteLine(_heroes[0].GetStatusString());
+                                Thread.Sleep(2000);
+                                break;
+                                
+                            case 2:
+                                Console.WriteLine("Shop coming soon!");
+                                Thread.Sleep(2000);
+                                break;
+                                
+                            case 3:
+                                Console.WriteLine("Inventory coming soon!");
+                                Thread.Sleep(2000);
+                                break;
+                                
+                            case 4:
+                                exitTown = true;
+                                break;
+                                
+                            case 5:
+                                _fileManager.SaveGameFile(_towerLevel);
+                                break;
+                                
+                            case 6:
+                                _fileManager.SaveGameFile(_towerLevel);
+                                Console.WriteLine("Saving...");
+                                Thread.Sleep(2000);
+                                Console.WriteLine("Save complete!\nReturning to main menu...");
+                                Thread.Sleep(2000);
+                                exitTown = true;
+                                isValidChoice = true;
+                                continuePlaying = false;
+                                break;
+                                
+                            default:
+                                Console.WriteLine("Invalid Choice. Please try again.");
+                                break;
+                        }
+                    }
                     break;
-                case 6:
-                    _fileManager.SaveGameFile();
+                case 3:
+                    _fileManager.SaveGameFile(_towerLevel);
+                    break;
+                case 4:
+                    _fileManager.SaveGameFile(_towerLevel);
                     Console.WriteLine("Saving...");
                     Thread.Sleep(2000);
                     Console.WriteLine("Save complete!\nReturning to main menu...");
@@ -257,7 +295,7 @@ class Combat
             if (choice == true)
             {
                 Console.WriteLine("\n Loading Last Save...");
-                List<Combatant> loadedHeroes = _fileManager.LoadGameFile();
+                var (loadedHeroes, loadedTowerLevel) = _fileManager.LoadGameFile();
                 if (loadedHeroes.Count > 0)
                 {
                     _heroes.Clear();
@@ -269,9 +307,12 @@ class Combat
                 }
                 else
                 {
-                    Console.WriteLine("No save file found. Returning to main menu.");
+                    Console.WriteLine("Restarting from last checkpoint...");
+                    _heroes[0].SetCurrentHealth(_heroes[0].GetCurrentHealth());
+                    _towerLevel = 1;
+                    Thread.Sleep(2000);
                     isValidChoice = true;
-                    continuePlaying = false;
+                    continuePlaying = true;
                 }
             }
             else if (choice == false)

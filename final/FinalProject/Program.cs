@@ -11,15 +11,17 @@ class Program
         Combatant newHero = null;
         List<Combatant> heroParty = new List<Combatant>();
         FileManagement myFile = new FileManagement(heroParty);
-
         Combat myCombat = new Combat(heroParty, myFile);
+
         Console.Clear();
         Console.WriteLine("Welcome to the Tower Battle Game!");
         Console.WriteLine("Try to reach the highest level possible!");
 
-        int choice = myMenu.MainMenu();
+        
         while (isGameRunning)
         {
+            int choice = myMenu.MainMenu();
+
             switch (choice)
             {
                 case 1 : //Continue game
@@ -29,7 +31,8 @@ class Program
                     }
                     else
                     {
-                        Console.Write("No save file has been loaded. Please load a save file or start a new game.");
+                        Console.WriteLine("No save file has been loaded. Please load a save file or start a new game.");
+                        Thread.Sleep(2000);
                     }
                     break;
                 case 2 : //New Game
@@ -56,6 +59,24 @@ class Program
                     }
                     break;
                 case 3 :
+                    var (loadedHeroes, loadedTowerLevel) = myFile.LoadGameFile();
+                    if (loadedHeroes.Count > 0)
+                    {
+                        heroParty.Clear();
+                        heroParty.AddRange(loadedHeroes);
+                        isGameLoaded = true;
+                        Console.WriteLine("\nLoaded Heroes:");
+                        foreach (var hero in heroParty)
+                        {
+                            Console.WriteLine(hero.GetStatusString());
+                        }
+                        Console.WriteLine("Select 'Continue Game' to resume your adventure.\n");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Failed to load save.");
+                    }
+                    
                     myFile.LoadGameFile();
                     break;
                 case 4 :

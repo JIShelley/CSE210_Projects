@@ -88,7 +88,7 @@ class Enemy : Combatant
     {
         if (_isDefending)
         {
-            Console.WriteLine($"{GetCombatant()} successfully blocks the attack!");
+            Console.WriteLine($"\n{GetCombatant()} successfully blocks the attack!");
             _isDefending = false;
             return;
         }
@@ -102,12 +102,13 @@ class Enemy : Combatant
             _currentHealth = 0;
         }
 
-        Console.WriteLine($"{GetCombatant()} takes {_damageTaken} damage!");
+        Console.WriteLine($"\n{GetCombatant()} takes {_damageTaken} damage!\n");
     }
 
     public override void Attack(Combatant target)
     {
-        Console.WriteLine($"{GetCombatant()} attacks {target.GetCombatant()}!");
+        Console.WriteLine($"\n{GetCombatant()} attacks {target.GetCombatant()}!");
+        Thread.Sleep(2000);
         target.TakeDamage(_baseDamage);
     }
 

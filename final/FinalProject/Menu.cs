@@ -80,16 +80,13 @@ class Menu
                     isValidChoice = true;
                     continuePlaying = true;
                     break;
-                    
                 case 2:
                     isValidChoice = true;
                     continuePlaying = false;
                     break;            
-            
                 default: 
                     Console.WriteLine("Invalid Choice. Please try again.");
                     break;
-                
             }
         }
         return continuePlaying;
