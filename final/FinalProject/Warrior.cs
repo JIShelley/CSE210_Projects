@@ -14,7 +14,7 @@ class Warrior : Combatant
     {
         if (_isDefending)
         {
-            Console.WriteLine($"{GetCombatant} successfully blocks the attack!");
+            Console.WriteLine($"{GetCombatant()} successfully blocks the attack!");
             _isDefending = false;
             return;
         }
@@ -23,14 +23,14 @@ class Warrior : Combatant
         if (_trueDamage < 0)
             _trueDamage = 0;
 
-        Console.WriteLine($"{GetCombatant}'s armor blocked {_damageTaken - _trueDamage}!");
+        Console.WriteLine($"{GetCombatant()}'s armor blocked {_damageTaken - _trueDamage}!");
         
         _currentHealth -= _trueDamage;
         if (_currentHealth < 0)
         {
             _currentHealth = 0;
         }
-        Console.WriteLine($"{GetCombatant} takes {_trueDamage} damage!");
+        Console.WriteLine($"{GetCombatant()} takes {_trueDamage} damage!");
     }
 
     public override void Attack(Combatant _target)
