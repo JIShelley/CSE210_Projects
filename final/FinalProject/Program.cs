@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Linq.Expressions;
 
 class Program
 {
@@ -16,7 +13,7 @@ class Program
         FileManagement myFile = new FileManagement(heroParty);
 
         Combat myCombat = new Combat(heroParty, myFile);
-
+        Console.Clear();
         Console.WriteLine("Welcome to the Tower Battle Game!");
         Console.WriteLine("Try to reach the highest level possible!");
 
@@ -36,6 +33,7 @@ class Program
                     }
                     break;
                 case 2 : //New Game
+                    Console.Clear();
                     int heroChoice = myMenu.CharacterMenu();
                     
                     if (heroChoice == 1)
