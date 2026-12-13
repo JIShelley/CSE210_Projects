@@ -19,7 +19,7 @@ class Combat
     public void CombatLoop()
     {
         Console.Clear();
-        Console.WriteLine($"\n=== Entering the tower - Floor Level {_towerLevel} ===\n");
+        Console.WriteLine($"=== Entering the tower - Floor Level {_towerLevel} ===\n");
         Console.WriteLine("Prepare for battle...");
         Thread.Sleep(3000);
         
@@ -38,7 +38,8 @@ class Combat
             }
         
         _towerLevel++;
-        Console.WriteLine($"Victory! You ascend to Tower Floor Level {_towerLevel}!");
+        Console.Clear();
+        Console.WriteLine($"Victory! You ascend to Tower Floor Level {_towerLevel}!\n");
 
             if ((_towerLevel - 1) % 5 == 0)
             {
@@ -73,12 +74,17 @@ class Combat
 
             if (!_enemy.IsAlive())
             {
-                Console.WriteLine($"\n{_enemy.GetCombatant()} has been defeated!");
+                Thread.Sleep(2000);
+                Console.Clear();
+                Console.WriteLine($"{_enemy.GetCombatant()} has been defeated!");
+                Thread.Sleep(2500);
                 _isCombatActive = false;
                 break;
             }
 
+            Thread.Sleep(2000);
             EnemyTurn();
+            Thread.Sleep(2000);
 
             if (!_heroes[0].IsAlive())
             {
@@ -131,12 +137,17 @@ class Combat
 
     public void EnemyTurn()
     {
-        Console.WriteLine($"\nIt's the {_enemy.GetCombatant()}'s turn!");
+        Console.Clear();
+        Console.WriteLine($"It's the {_enemy.GetCombatant()}'s turn!");
+        _enemy.ResetDefending();
+        Thread.Sleep(2000);
+
         _enemy.SetDefending(true);
 
         if (_enemy.IsDefending())
         {
-            Console.WriteLine($"{_enemy.GetCombatant()} takes a defensive stance!");
+            Console.WriteLine($"\n{_enemy.GetCombatant()} takes a defensive stance!");
+            Thread.Sleep(2000);
         }
         else
         {
@@ -147,6 +158,8 @@ class Combat
     public void PlayerTurn()
     {
         Console.WriteLine($"\n{_heroes[0].GetCombatant()}'s turn!");
+        _heroes[0].ResetDefending();
+
         bool isValidChoice = false;
 
         while (!isValidChoice)
@@ -160,6 +173,9 @@ class Combat
                     break;
                 case 2: 
                     _heroes[0].SetDefending(true);
+                    Console.Clear();
+                    Console.WriteLine($"{_heroes[0].GetCombatant()} takes a defensive stance!");
+                    
                     isValidChoice = true;
                     break;
                 case 3: 
@@ -179,7 +195,7 @@ class Combat
     public void DisplayCombatStatus()
     {
         Console.Clear();
-        Console.WriteLine("\n=== Battle Status ===");
+        Console.Write("=== Battle Status ===");
         Console.WriteLine(_heroes[0].GetStatusString());
         Console.WriteLine(_enemy.GetStatusString());
         Console.WriteLine("=====================");
@@ -187,11 +203,11 @@ class Combat
     public bool RestStop()
     {
         bool continuePlaying = true;
-        bool validChoice = false;
+        bool isValidChoice = false;
         
         int choice = _menu.CheckpointMenu();
 
-        while (!validChoice)
+        while (!isValidChoice)
         {
             switch (choice)
             {
@@ -207,7 +223,7 @@ class Combat
                     Console.WriteLine("Inventory coming soon!");
                     break;
                 case 4:
-                    validChoice = true;
+                    isValidChoice = true;
                     continuePlaying = true;
                     break;
                 case 5:
@@ -219,7 +235,7 @@ class Combat
                     Thread.Sleep(2000);
                     Console.WriteLine("Save complete!\nReturning to main menu...");
                     Thread.Sleep(2000);
-                    validChoice = true;
+                    isValidChoice = true;
                     continuePlaying = false;
                     break;
                 default:
@@ -233,9 +249,9 @@ class Combat
     public bool GameOverMenu()
     {
         bool continuePlaying = true;
-        bool validChoice = false;
+        bool isValidChoice = false;
 
-        while (!validChoice)
+        while (!isValidChoice)
         {
             bool choice = _menu.GameOverMenu();
             if (choice == true)
@@ -248,20 +264,20 @@ class Combat
                     _heroes.AddRange(loadedHeroes);
                     _towerLevel = 1;
                     Console.WriteLine($"Welcome Back, {_heroes[0].GetCombatant()}!");
-                    validChoice = true;
+                    isValidChoice = true;
                     continuePlaying = true;
                 }
                 else
                 {
                     Console.WriteLine("No save file found. Returning to main menu.");
-                    validChoice = true;
+                    isValidChoice = true;
                     continuePlaying = false;
                 }
             }
             else if (choice == false)
             {
                 Console.WriteLine("Returning to main menu...");
-                validChoice = true;
+                isValidChoice = true;
                 continuePlaying = false;
             }
             else
