@@ -1,4 +1,6 @@
 
+using System.Collections;
+
 class Menu
 {
     private int _choice;
@@ -58,24 +60,46 @@ class Menu
 
     public bool GameOverMenu()
     {
-        Console.WriteLine("You Died");
-        Console.WriteLine("1. Return to last Save");
-        Console.WriteLine("2. Quit to Main Menu");
-        Console.Write("> ");
-        _choice = int.Parse(Console.ReadLine());
-        if (_choice == 1)
+        bool continuePlaying = true;
+        bool isValidChoice = false;
+        
+        while (!isValidChoice)
         {
-            return true;
+            Console.Clear();
+            Console.WriteLine("You Died");
+            Thread.Sleep(3000);
+            Console.WriteLine("=== GAME OVER ===");
+            Thread.Sleep(2000);
+            Console.WriteLine("1. Return to last Save");
+            Console.WriteLine("2. Quit to Main Menu");
+            Console.Write("> ");
+            _choice = int.Parse(Console.ReadLine());
+            switch (_choice)
+            {
+                case 1:
+                    isValidChoice = true;
+                    continuePlaying = true;
+                    break;
+                    
+                case 2:
+                    isValidChoice = true;
+                    continuePlaying = false;
+                    break;            
+            
+                default: 
+                    Console.WriteLine("Invalid Choice. Please try again.");
+                    break;
+                
+            }
         }
-        else
-        {
-            return false;
-        }
+        return continuePlaying;
     }
 
     public int CheckpointMenu()
     {
+        Console.Clear();
         Console.WriteLine("You've reached a checkpoint!");
+        Thread.Sleep(2000);
         Console.WriteLine("What would you like to do?");
         Console.WriteLine("1. Continue the Climb!");
         Console.WriteLine("2. Return to Town");
