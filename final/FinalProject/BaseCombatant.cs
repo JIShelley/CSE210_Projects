@@ -68,10 +68,11 @@ abstract class Combatant
                 _isDefending = isDefending;
             }
         }
-        if (isDefending)
-        {
-            Console.WriteLine($"{GetCombatant()} takes a defensive stance!");
-        }
+    }
+
+    public void ResetDefending()
+    {
+        _isDefending = false;
     }
 
     public bool IsDefending()
