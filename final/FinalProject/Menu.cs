@@ -1,6 +1,3 @@
-using System.Diagnostics;
-using System.Transactions;
-using System.Xml.Linq;
 
 class Menu
 {
@@ -13,6 +10,7 @@ class Menu
         Console.WriteLine("2. New Game");
         Console.WriteLine("3. Load Save");
         Console.WriteLine("4. Exit Game");
+        Console.Write("> ");
         _choice = int.Parse(Console.ReadLine());
 
         return _choice;
@@ -20,12 +18,11 @@ class Menu
 
     public int CharacterMenu()
     {
-        List<Combatant> heroParty = new List<Combatant>();
-
         Console.WriteLine("Select your Hero's class!");
         Console.WriteLine("1. Warrior");
         Console.WriteLine("2. Mage");
         Console.WriteLine("3. Return to Main Menu");
+        Console.Write("> ");
         _choice = int.Parse(Console.ReadLine());
 
         return _choice;
@@ -37,6 +34,7 @@ class Menu
         Console.WriteLine("2. Defend");
         Console.WriteLine("3. Special Ability");
         Console.WriteLine("4. Inventory");
+        Console.Write("> ");
         _choice = int.Parse(Console.ReadLine());
 
         return _choice;
@@ -52,6 +50,7 @@ class Menu
         Console.WriteLine("4. Continue the Climb!");
         Console.WriteLine("5. Save Game");
         Console.WriteLine("6. Return to Main Menu");
+        Console.Write("> ");
         _choice = int.Parse(Console.ReadLine());
 
         return _choice;
@@ -62,6 +61,7 @@ class Menu
         Console.WriteLine("You Died");
         Console.WriteLine("1. Return to last Save");
         Console.WriteLine("2. Quit to Main Menu");
+        Console.Write("> ");
         _choice = int.Parse(Console.ReadLine());
         if (_choice == 1)
         {
@@ -81,6 +81,7 @@ class Menu
         Console.WriteLine("2. Return to Town");
         Console.WriteLine("3. Save Progress");
         Console.WriteLine("4. Save and Exit to Main Menu");
+        Console.Write("> ");
         _choice = int.Parse(Console.ReadLine());
 
         return _choice;
