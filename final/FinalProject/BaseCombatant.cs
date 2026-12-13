@@ -24,7 +24,7 @@ abstract class Combatant
         }
         else
         {
-            return _combatantType;
+            return _name;
         }
     }
     public string GetCombatantType()
@@ -47,7 +47,9 @@ abstract class Combatant
     }
     public void SetHeroName()
     {
+        Console.Clear();
         Console.WriteLine("What would you like to call your Hero?");
+        Console.Write("> ");
         _name = Console.ReadLine();
     }
     
@@ -68,12 +70,17 @@ abstract class Combatant
         }
         if (isDefending)
         {
-            Console.WriteLine($"{GetCombatant} takes a defensive stance!");
+            Console.WriteLine($"{GetCombatant()} takes a defensive stance!");
         }
+    }
+
+    public bool IsDefending()
+    {
+        return _isDefending;
     }
     public virtual string GetStatusString()
     {
-            return $"{GetCombatant()} HP: {_currentHealth}/{_maxHealth}";
+            return $"\n{GetCombatant()} HP: {_currentHealth}/{_maxHealth}";
     }
 
     public void Heal(int amount)
