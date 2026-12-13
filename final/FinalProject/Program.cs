@@ -11,10 +11,11 @@ class Program
         bool isGameLoaded = false;
 
         Menu myMenu = new Menu();
-        Combat myCombat = new Combat();
-
+        Combatant newHero = null;
         List<Combatant> heroParty = new List<Combatant>();
         FileManagement myFile = new FileManagement(heroParty);
+
+        Combat myCombat = new Combat(heroParty, myFile);
 
         Console.WriteLine("Welcome to the Tower Battle Game!");
         Console.WriteLine("Try to reach the highest level possible!");
@@ -35,9 +36,26 @@ class Program
                     }
                     break;
                 case 2 : //New Game
-                    isGameLoaded = myMenu.CharacterMenu();
-                    if (isGameLoaded)
+                    int heroChoice = myMenu.CharacterMenu();
+                    
+                    if (heroChoice == 1)
+                    {
+                        newHero = new Warrior();
+                        newHero.SetHeroName();
+                        heroParty.Clear();
+                        heroParty.Add(newHero);
+                        isGameLoaded = true;
+                        Console.WriteLine($"{newHero.GetStatusString()}");
                         myCombat.CombatLoop();
+                    }
+                    else if (heroChoice == 2)
+                    {
+                        Console.WriteLine("Mage Class not implemented yet!");        
+                    }
+                    else if (heroChoice == 3)
+                    {
+                        break;
+                    }
                     break;
                 case 3 :
                     myFile.LoadGameFile();
