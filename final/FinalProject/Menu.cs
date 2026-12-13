@@ -18,7 +18,7 @@ class Menu
         return _choice;
     }
 
-    public bool CharacterMenu()
+    public int CharacterMenu()
     {
         List<Combatant> heroParty = new List<Combatant>();
 
@@ -28,25 +28,7 @@ class Menu
         Console.WriteLine("3. Return to Main Menu");
         _choice = int.Parse(Console.ReadLine());
 
-        Combatant newHero = null;
-
-        if(_choice == 1)
-            newHero = new Warrior();
-        else if(_choice == 2)
-            Console.WriteLine("Mage Class not implemented yet!");
-        else if (_choice == 3)
-            return false;
-        
-        if (newHero != null)
-        {
-            newHero.SetHeroName();
-            heroParty.Clear();
-            heroParty.Add(newHero);
-
-            Console.WriteLine($"{newHero.GetStatusString()}");
-        }
-        return true;
-
+        return _choice;
     }
     public int CombatActionMenu()
     {
