@@ -35,7 +35,9 @@ class Warrior : Combatant
 
     public override void Attack(Combatant _target)
     {
+        Console.Clear();
         Console.WriteLine($"{GetCombatant()} swings Heavy Sword at {_target.GetCombatant()}!");
+        Thread.Sleep(500);
         _target.TakeDamage(15);
     }
 
