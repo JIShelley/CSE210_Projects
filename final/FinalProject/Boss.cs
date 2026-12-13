@@ -33,7 +33,7 @@ class Boss : Combatant
     {
         if (_isDefending)
         {
-            Console.WriteLine($"{GetCombatant} successfully blocks the attack!");
+            Console.WriteLine($"{GetCombatant()} successfully blocks the attack!");
             _isDefending = false;
             return;
         }
@@ -47,7 +47,7 @@ class Boss : Combatant
             _currentHealth = 0;
         }
 
-        Console.WriteLine($"{GetCombatant} takes {_damageTaken} damage!");
+        Console.WriteLine($"{GetCombatant()} takes {_damageTaken} damage!");
     }
 
     public override void Attack(Combatant target)
