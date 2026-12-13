@@ -18,11 +18,15 @@ class Combat
     
     public void CombatLoop()
     {
-        Console.WriteLine($"\n=== Entering the tower - Floor Level{_towerLevel} ===\n");
+        Console.Clear();
+        Console.WriteLine($"\n=== Entering the tower - Floor Level {_towerLevel} ===\n");
+        Console.WriteLine("Prepare for battle...");
+        Thread.Sleep(3000);
         
         while (_heroes[0].IsAlive())
         {
             SpawnEnemy();
+            Thread.Sleep(2000);
             RunBattle();
             
             if (!_heroes[0].IsAlive())
@@ -34,7 +38,7 @@ class Combat
             }
         
         _towerLevel++;
-        Console.WriteLine($"Victory! You ascend to Tower Level {_towerLevel}!");
+        Console.WriteLine($"Victory! You ascend to Tower Floor Level {_towerLevel}!");
 
             if ((_towerLevel - 1) % 5 == 0)
             {
@@ -63,7 +67,7 @@ class Combat
     {
         _isCombatActive = true;
         while (_isCombatActive)
-        {
+        {   
             DisplayCombatStatus();
             PlayerTurn();
 
@@ -91,6 +95,7 @@ class Combat
         if (isBoss)
         {
             _enemy = new Boss();
+            Console.Clear();
             Console.WriteLine($"=== Tower level {_towerLevel} BOSS ENCOUNTER ===");
             Console.WriteLine($"A powerful enemy approaches!");
             Thread.Sleep(2000);
@@ -116,6 +121,8 @@ class Combat
             }
 
             _enemy = new Enemy(enemyType);
+
+            Console.Clear();
             Console.WriteLine($"=== Tower level {_towerLevel} ===");
             Console.WriteLine($"A {_enemy.GetCombatant()} appears!");
             Console.WriteLine($"HP: {_enemy.GetCurrentHealth()}");
@@ -124,9 +131,17 @@ class Combat
 
     public void EnemyTurn()
     {
-        Console.WriteLine($"\n{_enemy.GetCombatant()}'s turn!");
+        Console.WriteLine($"\nIt's the {_enemy.GetCombatant()}'s turn!");
         _enemy.SetDefending(true);
+
+        if (_enemy.IsDefending())
+        {
+            Console.WriteLine($"{_enemy.GetCombatant()} takes a defensive stance!");
+        }
+        else
+        {
         _enemy.Attack(_heroes[0]);
+        }
     }
 
     public void PlayerTurn()
@@ -163,6 +178,7 @@ class Combat
 
     public void DisplayCombatStatus()
     {
+        Console.Clear();
         Console.WriteLine("\n=== Battle Status ===");
         Console.WriteLine(_heroes[0].GetStatusString());
         Console.WriteLine(_enemy.GetStatusString());
