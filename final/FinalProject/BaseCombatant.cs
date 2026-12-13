@@ -53,7 +53,19 @@ abstract class Combatant
     
     public void SetDefending(bool isDefending)
     {
-        _isDefending = isDefending;
+        if (_isHero)
+        {
+            _isDefending = isDefending;
+        }
+        else
+        {
+            Random random = new Random();
+            int numberRoll = random.Next(1, 11);
+            if (numberRoll >= 9)
+            {
+                _isDefending = isDefending;
+            }
+        }
         if (isDefending)
         {
             Console.WriteLine($"{GetCombatant} takes a defensive stance!");
@@ -62,6 +74,15 @@ abstract class Combatant
     public virtual string GetStatusString()
     {
             return $"{GetCombatant()} HP: {_currentHealth}/{_maxHealth}";
+    }
+
+    public void Heal(int amount)
+    {
+        _currentHealth += amount;
+        if (_currentHealth > _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
     }
 
     public virtual void TakeDamage(int damage)
